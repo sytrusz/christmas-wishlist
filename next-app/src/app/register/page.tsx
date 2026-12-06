@@ -56,14 +56,14 @@ function RegisterPageContent() {
 
   return (
     <div
-      className="min-h-screen flex items-center justify-center py-10 px-4 transition-colors duration-300"
+      className="min-h-screen flex items-center justify-center py-6 sm:py-10 px-3 sm:px-4 transition-colors duration-300"
       style={{ backgroundColor: config.colors.bg || '#F7F3E8' }}
     >
       <div className="w-full max-w-md">
         {/* Back Button */}
         <button
           onClick={() => router.push('/')}
-          className="mb-6 flex items-center gap-2 text-gray-500 hover:text-gray-800 transition-colors text-sm font-medium cursor-pointer group"
+          className="mb-4 sm:mb-6 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors text-sm font-medium cursor-pointer group py-2 px-2.5 -ml-2.5 rounded-xl hover:bg-black/5 active:bg-black/10"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -81,7 +81,7 @@ function RegisterPageContent() {
         </button>
 
         {/* Card */}
-        <div className="bg-white rounded-2xl border border-[#DFD7C7] shadow-sm p-8">
+        <div className="bg-white rounded-2xl border border-[#DFD7C7] shadow-sm p-5 sm:p-8">
           <div className="text-center mb-8">
             <div className="text-4xl mb-3">{config.eventEmoji || '🎄'}</div>
             <h1
@@ -103,7 +103,7 @@ function RegisterPageContent() {
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-opacity-50 text-gray-900 bg-white/80 placeholder-gray-400 text-sm transition"
+                className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-opacity-50 text-gray-900 bg-white/80 placeholder-gray-400 text-base sm:text-sm transition"
                 placeholder="Enter your full name"
                 required
               />
@@ -128,7 +128,7 @@ function RegisterPageContent() {
                             }
                           : undefined
                       }
-                      className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                      className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all active:scale-[0.99] ${
                         isSelected
                           ? 'shadow-xs'
                           : 'border-gray-100 bg-white/60 hover:bg-white/90 hover:border-gray-200'
@@ -170,7 +170,7 @@ function RegisterPageContent() {
               style={{
                 backgroundColor: config.colors.primary,
               }}
-              className="w-full disabled:bg-gray-300 text-white font-semibold py-3 rounded-xl shadow-sm hover:shadow-md transition-all hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer text-sm"
+              className="w-full min-h-[48px] disabled:bg-gray-300 text-white font-semibold py-3.5 rounded-xl shadow-sm hover:shadow-md transition-all hover:brightness-95 sm:hover:-translate-y-0.5 active:scale-[0.98] disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer text-sm"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">

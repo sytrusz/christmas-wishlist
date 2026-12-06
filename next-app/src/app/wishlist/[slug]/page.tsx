@@ -238,15 +238,15 @@ function WishlistDetailPageContent() {
 
   return (
     <div
-      className="min-h-screen py-10 px-4 transition-colors duration-300"
+      className="min-h-screen py-5 sm:py-10 px-3 sm:px-4 transition-colors duration-300"
       style={{ backgroundColor: config.colors.bg || '#F7F3E8' }}
     >
       <div className="max-w-3xl mx-auto">
         {/* Top Nav */}
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex justify-between items-center gap-2 mb-4 sm:mb-6">
           <button
             onClick={() => router.push('/')}
-            className="flex items-center gap-2 text-gray-500 hover:text-gray-800 text-sm font-medium transition-colors cursor-pointer group"
+            className="flex items-center gap-2 text-gray-600 hover:text-gray-900 text-sm font-medium transition-colors cursor-pointer group py-2 px-2.5 -ml-2.5 rounded-xl hover:bg-black/5 active:bg-black/10"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -265,7 +265,7 @@ function WishlistDetailPageContent() {
 
           <button
             onClick={handleDeleteWishlist}
-            className="text-red-400 hover:text-red-600 text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="text-red-500 hover:text-red-700 text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer py-2 px-2.5 -mr-2.5 rounded-xl hover:bg-red-50 active:bg-red-100"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -300,8 +300,8 @@ function WishlistDetailPageContent() {
           )}
 
         {/* Wishlist Header Card */}
-        <div className="bg-white rounded-2xl p-6 md:p-8 mb-5 border border-[#DFD7C7] shadow-sm">
-          <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
+        <div className="bg-white rounded-2xl p-4 sm:p-6 md:p-8 mb-4 sm:mb-5 border border-[#DFD7C7] shadow-sm">
+          <div className="flex flex-wrap items-start justify-between gap-4 mb-4 sm:mb-5">
             <div>
               <span
                 style={{
@@ -322,40 +322,40 @@ function WishlistDetailPageContent() {
           </div>
 
           {/* Personal Note */}
-          <div className="pt-5 border-t border-gray-100">
+          <div className="pt-4 sm:pt-5 border-t border-gray-100">
             <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Personal Note</p>
             {isEditingNote ? (
               <div className="space-y-3">
                 <textarea
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  className="w-full border border-gray-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 text-gray-900 bg-white/80 resize-none transition"
+                  className="w-full border border-gray-200 rounded-xl p-3 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-400 text-gray-900 bg-white/80 resize-none transition"
                   rows={3}
                   placeholder="Add a personal note…"
                 />
                 <div className="flex gap-2 justify-end">
                   <button
                     onClick={() => setIsEditingNote(false)}
-                    className="px-4 py-1.5 border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50 cursor-pointer transition"
+                    className="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 border border-gray-200 rounded-xl text-sm text-gray-600 hover:bg-gray-50 active:bg-gray-100 cursor-pointer transition"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={handleUpdateNote}
-                    className="px-4 py-1.5 bg-green-600 text-white rounded-lg text-sm font-semibold hover:bg-green-700 cursor-pointer transition"
+                    className="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 bg-green-600 text-white rounded-xl text-sm font-semibold hover:bg-green-700 active:scale-[0.98] cursor-pointer transition"
                   >
                     Save Note
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="flex justify-between items-start gap-4">
+              <div className="flex justify-between items-center gap-3">
                 <p className="text-gray-600 italic text-sm leading-relaxed">
                   &ldquo;{wishlist.note || 'No note added yet.'}&rdquo;
                 </p>
                 <button
                   onClick={() => setIsEditingNote(true)}
-                  className="text-xs text-red-500 hover:text-red-700 shrink-0 font-semibold cursor-pointer transition-colors"
+                  className="text-xs text-[#8C2E3C] hover:text-[#581825] bg-[#FAF5EE] hover:bg-[#F2E9DC] active:scale-95 border border-[#E8DEC9] px-3 py-1.5 rounded-lg shrink-0 font-semibold cursor-pointer transition"
                 >
                   Edit
                 </button>
@@ -365,8 +365,8 @@ function WishlistDetailPageContent() {
         </div>
 
         {/* Wishlist Items Card */}
-        <div className="bg-white rounded-2xl p-6 md:p-8 border border-[#DFD7C7] shadow-sm">
-          <div className="flex justify-between items-center mb-6">
+        <div className="bg-white rounded-2xl p-4 sm:p-6 md:p-8 border border-[#DFD7C7] shadow-sm">
+          <div className="flex justify-between items-center mb-5 sm:mb-6 gap-3">
             <div>
               <h2 className="font-holiday text-xl font-bold text-[#1F1915]">Items</h2>
               <p className="text-xs text-gray-400 mt-0.5">{wishlist.items?.length || 0} item{(wishlist.items?.length || 0) !== 1 ? 's' : ''}</p>
@@ -375,7 +375,7 @@ function WishlistDetailPageContent() {
               <button
                 onClick={() => setIsAddingItem(true)}
                 style={{ backgroundColor: config.colors.secondary || '#1E4D38' }}
-                className="text-white text-sm font-semibold py-2 px-4 rounded-xl shadow-sm hover:shadow-md transition-all hover:brightness-95 hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer"
+                className="text-white text-sm font-semibold py-2.5 px-4 rounded-xl shadow-sm hover:shadow-md transition-all hover:brightness-95 sm:hover:-translate-y-0.5 active:scale-[0.98] flex items-center gap-1.5 cursor-pointer"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
@@ -395,7 +395,7 @@ function WishlistDetailPageContent() {
                 placeholder="Item name *"
                 value={newItemData.itemName}
                 onChange={(e) => setNewItemData({ ...newItemData, itemName: e.target.value })}
-                className="w-full border border-[#DFD7C7] rounded-lg p-2.5 text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#581825] placeholder-gray-400 transition"
+                className="w-full border border-[#DFD7C7] rounded-lg p-2.5 text-base sm:text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#581825] placeholder-gray-400 transition"
               />
               
               <input
@@ -403,7 +403,7 @@ function WishlistDetailPageContent() {
                 placeholder="Description (optional, e.g. Size M, Burgundy rib-knit)"
                 value={newItemData.description}
                 onChange={(e) => setNewItemData({ ...newItemData, description: e.target.value })}
-                className="w-full border border-[#DFD7C7] rounded-lg p-2.5 text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#581825] placeholder-gray-400 transition"
+                className="w-full border border-[#DFD7C7] rounded-lg p-2.5 text-base sm:text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#581825] placeholder-gray-400 transition"
               />
               
               <input
@@ -411,17 +411,17 @@ function WishlistDetailPageContent() {
                 placeholder="Shop link (optional, e.g. https://...)"
                 value={newItemData.shopLink}
                 onChange={(e) => setNewItemData({ ...newItemData, shopLink: e.target.value })}
-                className="w-full border border-[#DFD7C7] rounded-lg p-2.5 text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#581825] placeholder-gray-400 transition"
+                className="w-full border border-[#DFD7C7] rounded-lg p-2.5 text-base sm:text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#581825] placeholder-gray-400 transition"
               />
 
-              <div className="flex flex-col sm:flex-row gap-2 items-center bg-white/70 p-2.5 rounded-lg border border-[#E8DEC9]">
+              <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center bg-white/70 p-2.5 rounded-lg border border-[#E8DEC9]">
                 <label className="text-xs font-semibold text-[#7A5B3E] uppercase tracking-wide shrink-0">
                   Wish Option:
                 </label>
                 <select
                   value={newItemData.groupNumber}
                   onChange={(e) => setNewItemData({ ...newItemData, groupNumber: Number(e.target.value) })}
-                  className="w-full border border-[#DFD7C7] rounded-md p-1.5 text-xs bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#581825] cursor-pointer"
+                  className="w-full border border-[#DFD7C7] rounded-lg p-2 text-base sm:text-xs bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#581825] cursor-pointer"
                 >
                   <option value={1}>Option 1</option>
                   <option value={2}>Option 2</option>
@@ -433,14 +433,14 @@ function WishlistDetailPageContent() {
               <div className="flex gap-2 justify-end pt-1">
                 <button
                   onClick={() => setIsAddingItem(false)}
-                  className="px-4 py-1.5 border border-[#DFD7C7] rounded-lg text-sm text-[#7A5B3E] bg-white hover:bg-gray-50 cursor-pointer transition"
+                  className="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 border border-[#DFD7C7] rounded-xl text-sm text-[#7A5B3E] bg-white hover:bg-gray-50 active:bg-gray-100 cursor-pointer transition"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleAddItem}
                   style={{ backgroundColor: config.colors.secondary || '#1E4D38' }}
-                  className="px-4 py-1.5 text-white rounded-lg text-sm font-semibold cursor-pointer transition shadow-xs hover:brightness-95"
+                  className="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 text-white rounded-xl text-sm font-semibold cursor-pointer transition shadow-xs hover:brightness-95 active:scale-[0.98]"
                 >
                   Save Item
                 </button>
@@ -499,7 +499,7 @@ function WishlistDetailPageContent() {
                             title: groupTitle,
                             fallback: groupConfig.fallbacks[String(groupNum)] || (groupNums[gIdx + 1] ? `If Option ${groupNum} is not available, proceed with Option ${groupNums[gIdx + 1]}` : '')
                           })}
-                          className="text-xs text-[#8C2E3C] hover:text-[#581825] font-semibold cursor-pointer underline flex items-center gap-1"
+                          className="text-xs text-[#8C2E3C] hover:text-[#581825] font-semibold cursor-pointer underline flex items-center gap-1 py-1.5 px-2 -mx-2 rounded-lg hover:bg-[#FAF5EE] active:bg-[#F2E9DC] transition-colors"
                         >
                           <span>✏️ Edit Option Guidance</span>
                         </button>
@@ -514,7 +514,7 @@ function WishlistDetailPageContent() {
                           return (
                             <div
                               key={item.id}
-                              className="p-4 bg-[#FAF7F2] rounded-xl border border-[#EFE9DF] hover:border-[#DFD7C7] transition group"
+                              className="p-3.5 sm:p-4 bg-[#FAF7F2] rounded-xl border border-[#EFE9DF] hover:border-[#DFD7C7] transition group"
                             >
                               {editingItemId === item.id ? (
                                 <div className="space-y-2.5">
@@ -524,7 +524,7 @@ function WishlistDetailPageContent() {
                                     onChange={(e) =>
                                       setEditingItemData({ ...editingItemData, itemName: e.target.value })
                                     }
-                                    className="w-full border border-gray-200 rounded-lg p-2.5 text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#581825] transition"
+                                    className="w-full border border-gray-200 rounded-lg p-2.5 text-base sm:text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#581825] transition"
                                     placeholder="Item name"
                                   />
                                   <input
@@ -533,7 +533,7 @@ function WishlistDetailPageContent() {
                                     onChange={(e) =>
                                       setEditingItemData({ ...editingItemData, description: e.target.value })
                                     }
-                                    className="w-full border border-gray-200 rounded-lg p-2.5 text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#581825] transition"
+                                    className="w-full border border-gray-200 rounded-lg p-2.5 text-base sm:text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#581825] transition"
                                     placeholder="Description"
                                   />
                                   <input
@@ -542,10 +542,10 @@ function WishlistDetailPageContent() {
                                     onChange={(e) =>
                                       setEditingItemData({ ...editingItemData, shopLink: e.target.value })
                                     }
-                                    className="w-full border border-gray-200 rounded-lg p-2.5 text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#581825] transition"
+                                    className="w-full border border-gray-200 rounded-lg p-2.5 text-base sm:text-sm text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#581825] transition"
                                     placeholder="Shop link"
                                   />
-                                  <div className="flex flex-col sm:flex-row gap-2 items-center bg-white/70 p-2 rounded-lg border border-gray-100">
+                                  <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center bg-white/70 p-2.5 rounded-lg border border-gray-100">
                                     <label className="text-xs font-semibold text-[#7A5B3E] uppercase tracking-wide shrink-0">
                                       Wish Option:
                                     </label>
@@ -554,7 +554,7 @@ function WishlistDetailPageContent() {
                                       onChange={(e) =>
                                         setEditingItemData({ ...editingItemData, groupNumber: Number(e.target.value) })
                                       }
-                                      className="w-full border border-gray-200 rounded-md p-1.5 text-xs bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#581825] transition cursor-pointer"
+                                      className="w-full border border-gray-200 rounded-lg p-2 text-base sm:text-xs bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#581825] transition cursor-pointer"
                                     >
                                       <option value={1}>Option 1</option>
                                       <option value={2}>Option 2</option>
@@ -565,14 +565,14 @@ function WishlistDetailPageContent() {
                                   <div className="flex gap-2 justify-end pt-1">
                                     <button
                                       onClick={cancelEditingItem}
-                                      className="px-4 py-1.5 border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50 cursor-pointer transition"
+                                      className="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 border border-gray-200 rounded-xl text-sm text-gray-600 bg-white hover:bg-gray-50 active:bg-gray-100 cursor-pointer transition"
                                     >
                                       Cancel
                                     </button>
                                     <button
                                       onClick={() => handleUpdateItem(item.id)}
                                       style={{ backgroundColor: config.colors.secondary || '#1E4D38' }}
-                                      className="px-4 py-1.5 text-white rounded-lg text-sm font-semibold cursor-pointer transition hover:brightness-95"
+                                      className="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 text-white rounded-xl text-sm font-semibold cursor-pointer transition hover:brightness-95 active:scale-[0.98]"
                                     >
                                       Update
                                     </button>
@@ -580,15 +580,15 @@ function WishlistDetailPageContent() {
                                 </div>
                               ) : (
                                 <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
-                                  <div className="space-y-1 flex-1">
-                                    <div className="flex items-center gap-2">
-                                      <span className="text-xs font-bold text-[#A89887]">{itemNumberDisplay}</span>
-                                      <h4 className="font-semibold text-gray-900 text-sm md:text-base">
+                                  <div className="space-y-1.5 flex-1 min-w-0">
+                                    <div className="flex items-start gap-2">
+                                      <span className="text-xs font-bold text-[#A89887] mt-0.5 shrink-0">{itemNumberDisplay}</span>
+                                      <h4 className="font-semibold text-gray-900 text-sm md:text-base break-words">
                                         {item.itemName}
                                       </h4>
                                     </div>
                                     {item.description && (
-                                      <p className="text-xs text-[#5C4F42] ml-6">{item.description}</p>
+                                      <p className="text-xs sm:text-sm text-[#5C4F42] ml-6 break-words">{item.description}</p>
                                     )}
                                     {item.shopLink && (
                                       <div className="ml-6 pt-0.5">
@@ -596,12 +596,12 @@ function WishlistDetailPageContent() {
                                           href={item.shopLink}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#8C2E3C] hover:text-[#581825] bg-[#FDE8E8] hover:bg-[#FCD8D8] px-2.5 py-1 rounded-full transition"
+                                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8C2E3C] hover:text-[#581825] bg-[#FDE8E8] hover:bg-[#FCD8D8] active:scale-95 px-3 py-1.5 rounded-full transition"
                                         >
                                           View in Shop
                                           <svg
                                             xmlns="http://www.w3.org/2000/svg"
-                                            className="h-3 w-3"
+                                            className="h-3.5 w-3.5"
                                             fill="none"
                                             viewBox="0 0 24 24"
                                             stroke="currentColor"
@@ -618,17 +618,47 @@ function WishlistDetailPageContent() {
                                     )}
                                   </div>
 
-                                  <div className="flex items-center gap-2 self-end sm:self-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                  <div className="flex items-center justify-end gap-2 w-full sm:w-auto pt-2.5 sm:pt-0 border-t border-[#EFE9DF] sm:border-t-0 sm:self-center shrink-0 sm:opacity-75 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition-opacity">
                                     <button
                                       onClick={() => startEditingItem(item)}
-                                      className="text-xs text-gray-500 hover:text-gray-800 font-medium cursor-pointer transition-colors px-2.5 py-1 rounded-lg hover:bg-gray-200"
+                                      className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#5C4F42] hover:text-[#1F1915] bg-white hover:bg-[#F2ECE1] active:scale-95 border border-[#E5DDD0] px-3 py-2 sm:py-1.5 rounded-lg cursor-pointer transition"
+                                      aria-label={`Edit ${item.itemName}`}
                                     >
+                                      <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        className="h-3.5 w-3.5"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                      >
+                                        <path
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          strokeWidth={2}
+                                          d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                                        />
+                                      </svg>
                                       Edit
                                     </button>
                                     <button
                                       onClick={() => handleDeleteItem(item.id)}
-                                      className="text-xs text-red-400 hover:text-red-600 font-medium cursor-pointer transition-colors px-2.5 py-1 rounded-lg hover:bg-red-50"
+                                      className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-red-600 hover:text-red-700 bg-white hover:bg-red-50 active:scale-95 border border-red-200/80 px-3 py-2 sm:py-1.5 rounded-lg cursor-pointer transition"
+                                      aria-label={`Delete ${item.itemName}`}
                                     >
+                                      <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        className="h-3.5 w-3.5"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                      >
+                                        <path
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          strokeWidth={2}
+                                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                                        />
+                                      </svg>
                                       Delete
                                     </button>
                                   </div>
@@ -641,15 +671,15 @@ function WishlistDetailPageContent() {
 
                       {/* Fallback Transition Banner connecting to next group */}
                       {gIdx < groupNums.length - 1 && (
-                        <div className="py-5 my-3">
+                        <div className="py-4 sm:py-5 my-2 sm:my-3">
                           <div className="relative">
                             <div className="absolute inset-0 flex items-center" aria-hidden="true">
                               <div className="w-full border-t-2 border-dashed border-[#D4B896]" />
                             </div>
                             <div className="relative flex justify-center">
-                              <div className="bg-[#FAF5EE] border-2 border-[#CBB396] px-5 py-3 rounded-2xl shadow-sm max-w-xl w-full text-center flex flex-col sm:flex-row items-center justify-between gap-3 animate-fade-in">
+                              <div className="bg-[#FAF5EE] border-2 border-[#CBB396] px-4 sm:px-5 py-3 rounded-2xl shadow-sm max-w-xl w-full text-center flex flex-col sm:flex-row items-center justify-between gap-3 animate-fade-in">
                                 <div className="flex items-center gap-3 text-left">
-                                  <span className="text-2xl animate-bounce-slow">❄️</span>
+                                  <span className="text-2xl animate-bounce-slow shrink-0">❄️</span>
                                   <div>
                                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#7A5B3E] block">
                                       Alternative Selection Rule
@@ -665,7 +695,7 @@ function WishlistDetailPageContent() {
                                     title: groupTitle,
                                     fallback: groupConfig.fallbacks[String(groupNum)] || `If Option ${groupNum} is not available, proceed with Option ${groupNums[gIdx + 1]}`
                                   })}
-                                  className="text-xs text-[#8C2E3C] hover:text-[#581825] font-semibold underline shrink-0 cursor-pointer"
+                                  className="text-xs text-[#8C2E3C] hover:text-[#581825] bg-white/80 hover:bg-white active:scale-95 border border-[#E8DEC9] px-3 py-1.5 rounded-lg font-semibold shrink-0 cursor-pointer transition"
                                 >
                                   Edit Rule
                                 </button>
@@ -691,15 +721,16 @@ function WishlistDetailPageContent() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#FAF7F0] border-2 border-[#C9AE8D] rounded-3xl max-w-md w-full p-6 shadow-2xl animate-bounce-in relative space-y-4"
+            className="bg-[#FAF7F0] border-2 border-[#C9AE8D] rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl animate-bounce-in relative space-y-4"
           >
-            <div className="flex justify-between items-center pb-2 border-b border-[#E8DEC9]">
-              <h3 className="font-holiday text-xl font-bold text-[#581825]">
+            <div className="flex justify-between items-center gap-3 pb-2 border-b border-[#E8DEC9]">
+              <h3 className="font-holiday text-lg sm:text-xl font-bold text-[#581825]">
                 Option {editingGroupModal.groupNum} Guidance & Fallback
               </h3>
               <button
                 onClick={() => setEditingGroupModal(null)}
-                className="text-[#7A5B3E] hover:text-[#4A1521] text-lg font-bold cursor-pointer"
+                className="text-[#7A5B3E] hover:text-[#4A1521] bg-[#EFE6D8] w-9 h-9 rounded-full flex items-center justify-center text-base font-bold shrink-0 cursor-pointer transition-colors"
+                aria-label="Close modal"
               >
                 ✕
               </button>
@@ -714,7 +745,7 @@ function WishlistDetailPageContent() {
                 value={editingGroupModal.title}
                 onChange={(e) => setEditingGroupModal({ ...editingGroupModal, title: e.target.value })}
                 placeholder="e.g. Option 1"
-                className="w-full border border-[#DFD7C7] rounded-xl p-2.5 text-sm bg-white text-[#261E17] focus:outline-none focus:ring-2 focus:ring-[#581825]"
+                className="w-full border border-[#DFD7C7] rounded-xl p-2.5 text-base sm:text-sm bg-white text-[#261E17] focus:outline-none focus:ring-2 focus:ring-[#581825]"
               />
             </div>
 
@@ -727,7 +758,7 @@ function WishlistDetailPageContent() {
                 onChange={(e) => setEditingGroupModal({ ...editingGroupModal, fallback: e.target.value })}
                 placeholder="e.g. If Option 1 is not available, proceed with Option 2"
                 rows={3}
-                className="w-full border border-[#DFD7C7] rounded-xl p-2.5 text-sm bg-white text-[#261E17] focus:outline-none focus:ring-2 focus:ring-[#581825] resize-none"
+                className="w-full border border-[#DFD7C7] rounded-xl p-2.5 text-base sm:text-sm bg-white text-[#261E17] focus:outline-none focus:ring-2 focus:ring-[#581825] resize-none"
               />
               <p className="text-[11px] text-[#8A7C6E] mt-1">
                 This rule will show on the banner between options to guide gifters on what to do if these items are sold out.
@@ -737,14 +768,14 @@ function WishlistDetailPageContent() {
             <div className="flex justify-end gap-2 pt-2">
               <button
                 onClick={() => setEditingGroupModal(null)}
-                className="px-4 py-2 border border-[#DFD7C7] rounded-xl text-sm text-[#7A5B3E] hover:bg-gray-100 transition cursor-pointer"
+                className="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 border border-[#DFD7C7] rounded-xl text-sm text-[#7A5B3E] bg-white hover:bg-gray-100 active:bg-gray-200 transition cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleSaveGroupConfig(editingGroupModal.groupNum, editingGroupModal.title, editingGroupModal.fallback)}
                 style={{ backgroundColor: config.colors.secondary || '#1E4D38' }}
-                className="px-5 py-2 text-white rounded-xl text-sm font-semibold shadow-sm transition hover:brightness-95 cursor-pointer"
+                className="flex-1 sm:flex-none px-5 py-2.5 sm:py-2 text-white rounded-xl text-sm font-semibold shadow-sm transition hover:brightness-95 active:scale-[0.98] cursor-pointer"
               >
                 Save Guidance
               </button>

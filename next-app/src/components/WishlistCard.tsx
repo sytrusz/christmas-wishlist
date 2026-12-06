@@ -45,7 +45,7 @@ export default function WishlistCard({ wishlist }: { wishlist: Wishlist }) {
   return (
     <div
       onClick={() => router.push(`/wishlist/${wishlist.uniqueSlug}`)}
-      className="group bg-white rounded-2xl p-5 cursor-pointer border border-[#EBE4D8] shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 active:scale-[0.99] flex flex-col justify-between"
+      className="group bg-white rounded-2xl p-4 sm:p-5 cursor-pointer border border-[#EBE4D8] shadow-xs hover:shadow-md sm:hover:-translate-y-0.5 transition-all duration-200 active:scale-[0.99] flex flex-col justify-between"
     >
       <div>
         {/* Top row */}
@@ -97,7 +97,7 @@ export default function WishlistCard({ wishlist }: { wishlist: Wishlist }) {
       </div>
 
       {/* Footer */}
-      <div className="pt-3 border-t border-[#F2ECE1] flex items-center justify-between text-xs">
+      <div className="pt-3 border-t border-[#F2ECE1] flex flex-wrap items-center justify-between gap-2 text-xs">
         <span className="text-[10px] font-medium bg-[#FAF5EE] border border-[#E8DEC9] text-[#7A5B3E] px-2 py-0.5 rounded-md flex items-center gap-1">
           {optionsLabel}
         </span>

@@ -18,7 +18,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
         type="text"
         placeholder="Search by name…"
         onChange={(e) => onSearch(e.target.value)}
-        className="w-full pl-10 pr-4 py-3 bg-white rounded-xl border border-[#DFD7C7] text-sm md:text-base text-[#3A3026] placeholder-[#9C8F80] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#581825] focus:border-transparent transition"
+        className="w-full pl-10 pr-4 py-3 bg-white rounded-xl border border-[#DFD7C7] text-base text-[#3A3026] placeholder-[#9C8F80] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#581825] focus:border-transparent transition"
       />
     </div>
   );

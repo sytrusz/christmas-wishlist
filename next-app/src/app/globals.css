@@ -26,6 +26,12 @@
     background-color: #f7f3e8;
     color: #261e17;
   }
+
+  button,
+  a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 .font-holiday {

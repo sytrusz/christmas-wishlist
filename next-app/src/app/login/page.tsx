@@ -58,7 +58,7 @@ function LoginForm() {
     >
       <div className="w-full max-w-md">
         {/* Login Card */}
-        <div className="bg-white border border-[#DFD7C7] shadow-md p-8 transform transition-all hover:scale-[1.01] duration-300 rounded-2xl">
+        <div className="bg-white border border-[#DFD7C7] shadow-md p-6 sm:p-8 transform transition-all sm:hover:scale-[1.01] duration-300 rounded-2xl">
           {/* Timeout Alert Banner */}
           {isTimedOut && (
             <div className="mb-5 p-3.5 bg-amber-50 border border-amber-200 rounded-xl flex items-center gap-3 text-amber-900 text-xs font-medium animate-fade-in shadow-2xs">
@@ -114,7 +114,7 @@ function LoginForm() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full border border-[#DFD7C7] rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#581825] transition-all text-[#261E17] bg-white placeholder-[#9C8F80]"
+                className="w-full border border-[#DFD7C7] rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#581825] transition-all text-[#261E17] bg-white placeholder-[#9C8F80]"
                 placeholder="Enter password"
                 required
               />
@@ -130,7 +130,7 @@ function LoginForm() {
                   setPassword('');
                   router.replace(nextMode ? '/login?admin=true' : '/login');
                 }}
-                className="text-sm text-[#581825] hover:text-[#43111B] font-medium underline decoration-dashed underline-offset-4 hover:scale-105 transition-transform cursor-pointer"
+                className="text-sm text-[#581825] hover:text-[#43111B] font-medium underline decoration-dashed underline-offset-4 sm:hover:scale-105 transition-transform cursor-pointer py-2 px-3 rounded-lg"
               >
                 {isAdminLogin ? 'Switch to User Login' : 'Login as Admin'}
               </button>
@@ -145,7 +145,7 @@ function LoginForm() {
                   ? config.colors.secondary || '#1E4D38'
                   : config.colors.primary || '#581825',
               }}
-              className="w-full font-bold py-3.5 shadow-md transition-all transform hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer rounded-xl text-white disabled:bg-gray-400 disabled:cursor-not-allowed disabled:transform-none"
+              className="w-full min-h-[48px] font-bold py-3.5 shadow-md transition-all transform hover:brightness-95 sm:hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer rounded-xl text-white disabled:bg-gray-400 disabled:cursor-not-allowed disabled:transform-none"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">

@@ -123,7 +123,7 @@ function HomePageContent() {
               <div
                 onClick={() => config.banner.modalEnabled && setShowThemeModal(true)}
                 className={`group relative overflow-hidden rounded-2xl border-2 shadow-sm transition-all duration-300 ${
-                  config.banner.modalEnabled ? 'cursor-pointer hover:shadow-md hover:scale-[1.01]' : ''
+                  config.banner.modalEnabled ? 'cursor-pointer hover:shadow-md sm:hover:scale-[1.01] active:scale-[0.99]' : ''
                 }`}
                 style={{
                   borderColor: config.colors.cardBorder || '#C9AE8D',
@@ -138,7 +138,7 @@ function HomePageContent() {
                 />
                 {config.banner.modalEnabled && (
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors flex items-end justify-end p-2.5">
-                    <span className="text-[10px] md:text-xs font-semibold text-[#581825] bg-white/90 px-2.5 py-1 rounded-full backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 shadow-sm">
+                    <span className="text-[11px] md:text-xs font-semibold text-[#581825] bg-white/95 px-2.5 py-1 rounded-full backdrop-blur-xs opacity-95 group-hover:opacity-100 transition-opacity flex items-center gap-1 shadow-sm border border-[#E8DEC9]/80">
                       <span>👗 View Full Dress Theme Guide</span>
                       <span>→</span>
                     </span>
@@ -157,7 +157,7 @@ function HomePageContent() {
               <button
                 onClick={() => router.push('/register')}
                 style={{ backgroundColor: config.colors.primary || '#581825' }}
-                className="flex-1 text-white font-medium py-3 px-4 md:px-6 flex items-center justify-center gap-2 transition-all transform hover:scale-[1.02] shadow-md hover:shadow-lg text-sm md:text-base cursor-pointer rounded-xl filter hover:brightness-90"
+                className="flex-1 min-h-[46px] text-white font-medium py-3 px-4 md:px-6 flex items-center justify-center gap-2 transition-all transform sm:hover:scale-[1.02] active:scale-[0.98] shadow-md hover:shadow-lg text-sm md:text-base cursor-pointer rounded-xl filter hover:brightness-90"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -180,7 +180,7 @@ function HomePageContent() {
               <button
                 onClick={() => router.push('/create')}
                 style={{ backgroundColor: config.colors.secondary || '#1E4D38' }}
-                className="flex-1 text-white font-medium py-3 px-4 md:px-6 flex items-center justify-center gap-2 transition-all transform hover:scale-[1.02] shadow-md hover:shadow-lg text-sm md:text-base cursor-pointer rounded-xl filter hover:brightness-90"
+                className="flex-1 min-h-[46px] text-white font-medium py-3 px-4 md:px-6 flex items-center justify-center gap-2 transition-all transform sm:hover:scale-[1.02] active:scale-[0.98] shadow-md hover:shadow-lg text-sm md:text-base cursor-pointer rounded-xl filter hover:brightness-90"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -289,7 +289,7 @@ function HomePageContent() {
         className="text-white py-6 md:py-8 px-4 transition-colors"
         style={{ backgroundColor: config.colors.footerBg || '#144730' }}
       >
-        <div className="max-w-7xl mx-auto flex flex-row justify-between items-center md:grid md:grid-cols-3 gap-4">
+        <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center md:grid md:grid-cols-3 gap-4">
           
           {/* Left - Developer Social Links & Mobile Copyright */}
           <div className="flex flex-col items-start gap-1.5 sm:gap-2">
@@ -375,7 +375,7 @@ function HomePageContent() {
                   router.push('/login?admin=true');
                 }
               }}
-              className="text-[10px] text-white/50 hover:text-white uppercase tracking-widest transition-colors font-medium cursor-pointer"
+              className="text-[11px] text-white/60 hover:text-white uppercase tracking-widest transition-colors font-medium cursor-pointer py-1.5"
             >
               LOG IN AS ADMIN
             </button>
@@ -391,11 +391,11 @@ function HomePageContent() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#FAF7F0] border-2 border-[#C9AE8D] rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 md:p-7 shadow-2xl animate-bounce-in relative"
+            className="bg-[#FAF7F0] border-2 border-[#C9AE8D] rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 md:p-7 shadow-2xl animate-bounce-in relative"
           >
             <button
               onClick={() => setShowThemeModal(false)}
-              className="absolute top-4 right-4 text-[#7A5B3E] hover:text-[#4A1521] text-xl font-bold bg-[#EFE6D8] w-8 h-8 rounded-full flex items-center justify-center cursor-pointer transition-colors"
+              className="absolute top-4 right-4 text-[#7A5B3E] hover:text-[#4A1521] text-lg font-bold bg-[#EFE6D8] w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-colors"
               aria-label="Close modal"
             >
               ✕

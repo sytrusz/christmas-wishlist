@@ -156,14 +156,14 @@ function CreateWishlistPageContent() {
 
   return (
     <div
-      className="min-h-screen py-10 px-4 transition-colors duration-300"
+      className="min-h-screen py-5 sm:py-10 px-3 sm:px-4 transition-colors duration-300"
       style={{ backgroundColor: config.colors.bg || '#F7F3E8' }}
     >
       <div className="max-w-2xl mx-auto">
         {/* Back Button */}
         <button
           onClick={() => router.push('/')}
-          className="mb-6 flex items-center gap-2 text-gray-500 hover:text-gray-800 transition-colors text-sm font-medium cursor-pointer group"
+          className="mb-4 sm:mb-6 flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors text-sm font-medium cursor-pointer group py-2 px-2.5 -ml-2.5 rounded-xl hover:bg-black/5 active:bg-black/10"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -181,7 +181,7 @@ function CreateWishlistPageContent() {
         </button>
 
         {/* Form Card */}
-        <div className="bg-white rounded-2xl border border-[#DFD7C7] shadow-sm p-6 md:p-8">
+        <div className="bg-white rounded-2xl border border-[#DFD7C7] shadow-sm p-4 sm:p-6 md:p-8">
           <div className="text-center mb-8">
             <div className="text-4xl mb-3">{config.eventEmoji || '🎁'}</div>
             <h1
@@ -212,7 +212,7 @@ function CreateWishlistPageContent() {
                   <select
                     value={selectedUser}
                     onChange={handleUserSelect}
-                    className="w-full appearance-none border border-gray-200 rounded-xl px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-red-400 text-gray-900 bg-white/80 text-sm transition cursor-pointer"
+                    className="w-full appearance-none border border-gray-200 rounded-xl px-4 py-3 pr-10 focus:outline-none focus:ring-2 focus:ring-red-400 text-gray-900 bg-white/80 text-base sm:text-sm transition cursor-pointer"
                     required
                   >
                     <option value="">Select your name…</option>
@@ -269,7 +269,7 @@ function CreateWishlistPageContent() {
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="e.g., Happy holidays! I appreciate any gift, but here are some ideas…"
                 rows={3}
-                className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-400 text-gray-900 bg-white/80 placeholder-gray-400 text-sm transition resize-none"
+                className="w-full border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-red-400 text-gray-900 bg-white/80 placeholder-gray-400 text-base sm:text-sm transition resize-none"
               />
             </div>
 
@@ -298,12 +298,12 @@ function CreateWishlistPageContent() {
                         <button
                           type="button"
                           onClick={() => handleRemoveItem(index)}
-                          className="text-gray-300 hover:text-red-500 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-red-500 hover:text-red-700 bg-red-50/80 hover:bg-red-100 active:scale-95 px-2.5 py-1.5 rounded-lg transition cursor-pointer"
                           title="Remove item"
                         >
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            className="h-4 w-4"
+                            className="h-3.5 w-3.5"
                             viewBox="0 0 20 20"
                             fill="currentColor"
                           >
@@ -313,6 +313,7 @@ function CreateWishlistPageContent() {
                               clipRule="evenodd"
                             />
                           </svg>
+                          Remove
                         </button>
                       )}
                     </div>
@@ -323,7 +324,7 @@ function CreateWishlistPageContent() {
                         value={item.itemName}
                         onChange={(e) => handleItemChange(index, 'itemName', e.target.value)}
                         placeholder="Item name *"
-                        className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#581825] text-gray-900 bg-white placeholder-gray-400 transition"
+                        className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#581825] text-gray-900 bg-white placeholder-gray-400 transition"
                         required
                       />
                       <input
@@ -331,14 +332,14 @@ function CreateWishlistPageContent() {
                         value={item.description}
                         onChange={(e) => handleItemChange(index, 'description', e.target.value)}
                         placeholder="Description (e.g., Size M, Blue color, Brand)"
-                        className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#581825] text-gray-900 bg-white placeholder-gray-400 transition"
+                        className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#581825] text-gray-900 bg-white placeholder-gray-400 transition"
                       />
                       <input
                         type="url"
                         value={item.shopLink}
                         onChange={(e) => handleItemChange(index, 'shopLink', e.target.value)}
                         placeholder="Shopee/Lazada link (Optional)"
-                        className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#581825] text-gray-900 bg-white placeholder-gray-400 transition"
+                        className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#581825] text-gray-900 bg-white placeholder-gray-400 transition"
                       />
                       <div className="flex items-center gap-2 pt-1">
                         <label className="text-xs font-semibold text-[#7A5B3E] uppercase tracking-wide shrink-0">
@@ -347,7 +348,7 @@ function CreateWishlistPageContent() {
                         <select
                           value={item.groupNumber || 1}
                           onChange={(e) => handleItemChange(index, 'groupNumber' as any, Number(e.target.value) as any)}
-                          className="border border-[#DFD7C7] rounded-md px-2 py-1 text-xs bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#581825] cursor-pointer"
+                          className="flex-1 sm:flex-none border border-[#DFD7C7] rounded-lg px-2.5 py-2 sm:py-1.5 text-base sm:text-xs bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#581825] cursor-pointer"
                         >
                           <option value={1}>Option 1</option>
                           <option value={2}>Option 2</option>
@@ -363,7 +364,7 @@ function CreateWishlistPageContent() {
               <button
                 type="button"
                 onClick={handleAddItem}
-                className="mt-3 w-full border-2 border-dashed border-gray-200 hover:border-red-300 text-gray-400 hover:text-red-500 font-medium py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-red-50/50 transition-all cursor-pointer text-sm"
+                className="mt-3 w-full border-2 border-dashed border-gray-200 hover:border-red-300 text-gray-500 hover:text-red-500 font-medium py-3.5 rounded-xl flex items-center justify-center gap-2 hover:bg-red-50/50 active:scale-[0.99] transition-all cursor-pointer text-sm"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -386,7 +387,7 @@ function CreateWishlistPageContent() {
               type="submit"
               disabled={loading}
               style={{ backgroundColor: config.colors.secondary || '#1E4D38' }}
-              className="w-full disabled:bg-gray-300 text-white font-semibold py-3.5 rounded-xl shadow-sm hover:shadow-md transition-all hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer text-sm"
+              className="w-full min-h-[48px] disabled:bg-gray-300 text-white font-semibold py-3.5 rounded-xl shadow-sm hover:shadow-md transition-all hover:brightness-95 sm:hover:-translate-y-0.5 active:scale-[0.98] disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer text-sm"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
